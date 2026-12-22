@@ -1,0 +1,20 @@
+{
+  "name": "patang",
+  "version": "0.1.0",
+  "description": "Fly a kite with your breath. A Presage SmartSpectra breathing rhythm game.",
+  "main": "src/main.js",
+  "license": "MIT",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "npm run build && electron .",
+    "demo": "npm run build && electron . --demo",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@smartspectra/node-sdk": "3.5.0"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "esbuild": "^0.24.0"
+  }
+}

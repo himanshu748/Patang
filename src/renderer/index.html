@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self' blob: mediastream:; worker-src 'self' blob:;" />
+  <title>Patang</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="sky"></canvas>
+
+  <!-- Welcome and consent -->
+  <section id="welcome" class="screen active">
+    <div class="card">
+      <p class="eyebrow">A breathing rhythm game</p>
+      <h1>Patang</h1>
+      <p class="lede">Fly a kite with your breath. Your camera reads the gentle rise and fall of your chest, and the kite rises and falls with it. Follow the glowing string, catch the lanterns and keep a slow, steady rhythm.</p>
+
+      <div class="consent">
+        <h2>Before we start</h2>
+        <ul>
+          <li>Patang uses your camera only while a round is running. The light next to your camera shows when it is on.</li>
+          <li>Video frames go to the Presage SmartSpectra SDK inside this app. Patang never records, saves or uploads video.</li>
+          <li>Your breathing and pulse numbers stay in memory for this round and are gone when you close the app.</li>
+          <li>This is a game, not a medical device. It does not diagnose or treat anything.</li>
+        </ul>
+        <label class="check"><input type="checkbox" id="consent" /> I agree to turn on my camera for this round</label>
+        <label class="check subtle"><input type="checkbox" id="telemetry" /> Share anonymous SDK diagnostics with Presage (off by default) <button class="link" data-open="privacy">What is sent?</button></label>
+      </div>
+
+      <div id="keyRow" class="key hidden">
+        <label for="apiKey">Presage API key</label>
+        <div class="row">
+          <input id="apiKey" type="password" placeholder="Paste your SmartSpectra API key" autocomplete="off" />
+          <label class="check subtle"><input type="checkbox" id="rememberKey" /> Remember on this computer</label>
+        </div>
+        <button class="link" data-open="key">Get a free key</button>
+      </div>
+
+      <div class="actions">
+        <button id="startBtn" class="primary" disabled>Start breathing</button>
+        <span id="demoBadge" class="badge hidden">Demo signal: no camera</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- In-game heads-up display -->
+  <section id="hud" class="hud hidden">
+    <div class="stat"><span class="label">Score</span><span id="score" class="value">0</span></div>
+    <div class="stat"><span class="label">In rhythm</span><span id="rhythm" class="value">0%</span></div>
+    <div class="stat"><span class="label">Breaths / min</span><span id="breathRate" class="value">–</span></div>
+    <div class="stat"><span class="label">Pulse</span><span id="pulse" class="value">–</span></div>
+    <div class="stat timer"><span class="label">Time</span><span id="timer" class="value">2:00</span></div>
+  </section>
+
+  <div id="cue" class="cue hidden"><div id="cueOrb" class="orb"></div><span id="cueText">Breathe in</span></div>
+  <div id="hint" class="hint hidden"></div>
+  <video id="preview" class="preview hidden" autoplay muted playsinline></video>
+  <span id="demoPill" class="pill hidden">Demo signal</span>
+
+  <!-- Calibration overlay -->
+  <section id="calibrate" class="screen overlay">
+    <div class="card small">
+      <h2>Two practice breaths</h2>
+      <p>Sit back so your head and shoulders are in view. Breathe in while the bead rises and out while it falls. This tunes the kite to you.</p>
+      <div class="progress"><div id="calBar"></div></div>
+      <p id="calStatus" class="muted">Starting camera…</p>
+    </div>
+  </section>
+
+  <!-- Results -->
+  <section id="results" class="screen overlay">
+    <div class="card">
+      <p class="eyebrow">Round complete</p>
+      <h2 id="resTitle">Beautiful flying</h2>
+      <div class="grid">
+        <div><span class="big" id="resScore">0</span><span class="label">Score</span></div>
+        <div><span class="big" id="resRhythm">0%</span><span class="label">Time in rhythm</span></div>
+        <div><span class="big" id="resStreak">0s</span><span class="label">Longest steady run</span></div>
+        <div><span class="big" id="resLanterns">0</span><span class="label">Lanterns caught</span></div>
+      </div>
+      <p id="resBreath" class="muted"></p>
+      <p class="muted small">Nothing from this round was saved.</p>
+      <div class="actions">
+        <button id="againBtn" class="primary">Fly again</button>
+        <button id="doneBtn">Done</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="../../dist/app.js"></script>
+</body>
+</html>
